@@ -1429,9 +1429,15 @@ class SaveVoiceNode:
         # Use ComfyUI models/qwen-tts/voices directory
         output_dir = os.path.join(folder_paths.models_dir, "qwen-tts", "voices")
         os.makedirs(output_dir, exist_ok=True)
-        
-        # 1. Save features (Raw prompt)
+
         path_qvp = os.path.join(output_dir, filename_qvp)
+        path_json = os.path.join(output_dir, filename_json)
+        wav_path = os.path.join(output_dir, filename_wav)
+        for path in (path_qvp, path_json, wav_path):
+            if not folder_paths.is_within_directory(output_dir, path):
+                raise ValueError(f"❌ [Qwen3-TTS] Voice filename must stay inside models/qwen-tts/voices: {filename}")
+
+        # 1. Save features (Raw prompt)
         torch.save(voice_clone_prompt, path_qvp)
         print(f"✅ [Qwen3-TTS] Voice features saved to: {path_qvp}")
 
@@ -1441,7 +1447,6 @@ class SaveVoiceNode:
             "source": "SaveVoiceNode",
             "version": "1.0"
         }
-        path_json = os.path.join(output_dir, filename_json)
         try:
             with open(path_json, "w", encoding="utf-8") as f:
                 json.dump(metadata, f, ensure_ascii=False, indent=4)
@@ -1464,8 +1469,7 @@ class SaveVoiceNode:
                 
                 if waveform_np.ndim == 3: # [B, C, S] -> [S, C] (assume batch size 1)
                     waveform_np = waveform_np[0].T
-                
-                wav_path = os.path.join(output_dir, filename_wav)
+
                 sf.write(wav_path, waveform_np, sr)
                 print(f"✅ [Qwen3-TTS] Reference audio (Speaker) saved to: {wav_path}")
             except Exception as e:
@@ -1505,7 +1509,9 @@ class LoadSpeakerNode:
             
         voices_dir = os.path.join(folder_paths.models_dir, "qwen-tts", "voices")
         wav_path = os.path.join(voices_dir, filename)
-        
+        if not folder_paths.is_within_directory(voices_dir, wav_path):
+            raise ValueError(f"❌ [Qwen3-TTS] Speaker file must be inside models/qwen-tts/voices: {filename}")
+
         # 1. Load the AUDIO for output/preview
         import librosa
         wav, sr = librosa.load(wav_path, sr=None)
