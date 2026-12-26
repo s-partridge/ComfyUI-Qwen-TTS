@@ -289,6 +289,7 @@
         1,
         1.05,
         false,
+        "",
         "sage_attn",
         false
       ]
@@ -407,65 +408,39 @@
     },
     {
       "id": 21,
-      "type": "SaveAudio",
+      "type": "SaveAudioAdvanced",
       "pos": [
         -2000,
         -300
       ],
       "size": [
         390,
-        112
+        130
       ],
       "flags": {},
       "order": 11,
       "mode": 4,
       "inputs": [
         {
-          "label": "audio",
           "name": "audio",
           "type": "AUDIO",
           "link": 47
-        },
-        {
-          "label": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "label": "audioUI",
-          "name": "audioUI",
-          "type": "AUDIO_UI",
-          "widget": {
-            "name": "audioUI"
-          },
-          "link": null
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
       "properties": {
         "cnr_id": "comfy-core",
-        "ver": "0.8.2",
-        "Node name for S&R": "SaveAudio",
-        "enableTabs": false,
-        "tabWidth": 65,
-        "tabXOffset": 10,
-        "hasSecondTab": false,
-        "secondTabText": "Send Back",
-        "secondTabOffset": 80,
-        "secondTabWidth": 65,
-        "ue_properties": {
-          "widget_ue_connectable": {
-            "filename_prefix": true,
-            "audioUI": true
-          }
-        }
+        "Node name for S&R": "SaveAudioAdvanced"
       },
       "widgets_values": [
-        "audio/ComfyUI"
+        "audio/ComfyUI",
+        "flac"
       ]
     },
     {
@@ -791,6 +766,7 @@
         1,
         1.05,
         false,
+        "",
         "flash_attn",
         false
       ]
@@ -1100,52 +1076,39 @@
     },
     {
       "id": 59,
-      "type": "SaveAudio",
+      "type": "SaveAudioAdvanced",
       "pos": [
         -2200,
         460
       ],
       "size": [
-        270,
-        112
+        390,
+        130
       ],
       "flags": {},
       "order": 7,
       "mode": 4,
       "inputs": [
         {
-          "label": "audio",
           "name": "audio",
           "type": "AUDIO",
           "link": 71
-        },
-        {
-          "label": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "label": "audioUI",
-          "name": "audioUI",
-          "type": "AUDIO_UI",
-          "widget": {
-            "name": "audioUI"
-          },
-          "link": null
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
       "properties": {
         "cnr_id": "comfy-core",
-        "ver": "0.8.2",
-        "Node name for S&R": "SaveAudio"
+        "Node name for S&R": "SaveAudioAdvanced"
       },
       "widgets_values": [
-        "audio/ComfyUI"
+        "audio/ComfyUI",
+        "flac"
       ]
     },
     {
