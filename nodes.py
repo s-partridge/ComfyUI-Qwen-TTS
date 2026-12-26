@@ -1543,13 +1543,9 @@ class LoadSpeakerNode:
         # 2.2 Check for pre-computed features (.qvp)
         if os.path.exists(qvp_path):
             try:
-                # Set weights_only=False to allow custom VoiceClonePromptItem class (PyTorch 2.6+ compatibility)
-                if hasattr(torch, 'serialization') and hasattr(torch.serialization, 'add_safe_globals'):
-                    # Optional: Could use add_safe_globals, but weights_only=False is more direct for local files
-                    data = torch.load(qvp_path, map_location="cpu", weights_only=False)
-                else:
-                    data = torch.load(qvp_path, map_location="cpu")
-                
+                with torch.serialization.safe_globals([VoiceClonePromptItem]):
+                    data = torch.load(qvp_path, map_location="cpu", weights_only=True)
+
                 # Support legacy packaged format and raw format
                 if isinstance(data, dict) and "prompt" in data:
                     prompt_items = data["prompt"]
